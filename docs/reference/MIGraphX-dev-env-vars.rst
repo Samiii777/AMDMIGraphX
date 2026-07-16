@@ -734,10 +734,21 @@ Advanced settings
       | Default: No compiler optimization is used.
 
   * - | ``MIGRAPHX_GPU_COMPILE_PARALLEL``
-      | Sets the number of threads to use for parallel GPU code compilation. 
-      
+      | Sets the number of threads to use for parallel GPU code compilation.
+
     - | Takes a positive integer value.
       | Default: Number of threads is equal to number of processing units (`nproc`).
+
+  * - | ``MIGRAPHX_GPU_COMPILE_IN_PROCESS``
+      | When set, HIPRTC compilation runs in-process instead of spawning the
+      | ``migraphx-hiprtc-driver`` subprocess. This avoids process creation and
+      | the temporary files used to pass sources and read back the code object,
+      | but serializes concurrent compiles on HIPRTC's process-global locks.
+
+    - | ``1``: HIPRTC compilation runs in-process.
+      | ``0``: Returns to default behavior.
+
+      | Default: Compilation runs out-of-process via ``migraphx-hiprtc-driver``.
 
   * - | ``MIGRAPHX_TRACE_NARY``
       | When set, the nary device functions used during execution are printed out.

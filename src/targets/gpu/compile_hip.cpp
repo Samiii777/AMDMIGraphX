@@ -60,6 +60,8 @@ MIGRAPHX_DECLARE_ENV_VAR(MIGRAPHX_GPU_HIP_FLAGS);
 
 #ifdef MIGRAPHX_USE_HIPRTC
 
+MIGRAPHX_DECLARE_ENV_VAR(MIGRAPHX_GPU_COMPILE_IN_PROCESS);
+
 namespace {
 std::string hiprtc_error(hiprtcResult err, const std::string& msg)
 {
@@ -230,7 +232,8 @@ std::vector<std::vector<char>> compile_hip_src_with_hiprtc(std::vector<hiprtc_sr
 std::vector<std::vector<char>> compile_hip_src(const std::vector<src_file>& srcs,
                                                const std::vector<std::string>& params,
                                                const std::string& arch,
-                                               bool quiet)
+                                               bool quiet,
+                                               bool in_process)
 {
     std::vector<hiprtc_src_file> hsrcs{srcs.begin(), srcs.end()};
     if(enabled(MIGRAPHX_GPU_DUMP_SRC{}))
@@ -242,6 +245,9 @@ std::vector<std::vector<char>> compile_hip_src(const std::vector<src_file>& srcs
             std::cout << std::string(src.content) << std::endl;
         }
     }
+
+    if(in_process or enabled(MIGRAPHX_GPU_COMPILE_IN_PROCESS{}))
+        return compile_hip_src_with_hiprtc(std::move(hsrcs), params, arch, quiet);
 
     auto fname  = make_executable_filename("migraphx-hiprtc-driver");
     auto p      = dynamic_loader::path(&compile_hip_src_with_hiprtc);
@@ -312,6 +318,7 @@ static src_compiler assemble(src_compiler compiler)
 std::vector<std::vector<char>> compile_hip_src(const std::vector<src_file>& srcs,
                                                const std::vector<std::string>& params,
                                                const std::string& arch,
+                                               bool,
                                                bool)
 {
     assert(not srcs.empty());

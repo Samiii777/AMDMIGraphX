@@ -48,6 +48,8 @@ struct hip_compile_options
     std::vector<shape> virtual_inputs          = {};
     std::vector<src_file> additional_src_files = {};
     std::int64_t output_arg                    = -1;
+    // Compile in-process instead of spawning the migraphx-hiprtc-driver subprocess
+    bool in_process = false;
 
     /**
      * @brief Set the launch parameters but allow v to override the values
