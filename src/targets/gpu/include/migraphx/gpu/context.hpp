@@ -343,6 +343,10 @@ struct context
 
     void set_exhaustive_tune_flag(bool t) { exhaustive_tune = t; }
 
+    bool get_in_process_flag() const { return in_process; }
+
+    void set_in_process_flag(bool t) { in_process = t; }
+
     hip_device::stream& get_stream() { return get_current_device().get_stream(); }
     hip_device::stream& get_stream(std::size_t n) { return get_current_device().get_stream(n); }
 
@@ -488,6 +492,7 @@ struct context
     std::vector<shared<hip_event_ptr>> events;
     bool exhaustive_tune = false;
     bool measure_perf    = false;
+    bool in_process      = false;
     // for event perf timing
     shared<hip_event_ptr> start_event = nullptr;
     shared<hip_event_ptr> stop_event  = nullptr;
