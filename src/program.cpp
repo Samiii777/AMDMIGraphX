@@ -44,6 +44,7 @@
 #include <migraphx/pmr/unordered_map.hpp>
 #include <migraphx/graphviz.hpp>
 #include <migraphx/logger.hpp>
+#include <migraphx/graph_capture.hpp>
 
 #include <iostream>
 #include <queue>
@@ -728,7 +729,14 @@ std::vector<argument> program::eval(const parameter_map& params,
     }
     else
     {
-        ret = generic_eval(*this, contexts, params, [&](auto&&, auto f) { return f(); });
+        auto run_pass = [&] {
+            return generic_eval(*this, contexts, params, [&](auto&&, auto f) { return f(); });
+        };
+        const auto& capture = get_graph_capture_eval();
+        if(capture and not exec_env.async and contexts.size() == 1)
+            ret = capture(contexts, run_pass);
+        else
+            ret = run_pass();
     }
 
     if(exec_env.async)

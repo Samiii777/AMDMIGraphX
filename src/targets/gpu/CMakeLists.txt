@@ -220,8 +220,10 @@ add_library(migraphx_gpu
     fuse_ops.cpp
     gemm_impl.cpp
     hip.cpp
+    hip_graph.cpp
     hipblaslt.cpp
     hip_gemm_impl.cpp
+    register_graph_capture.cpp
     hsa_chiplet.cpp
     kernel.cpp
     lower_device_ops.cpp

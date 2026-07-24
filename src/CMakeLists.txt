@@ -86,6 +86,7 @@ add_library(migraphx
     fuse_reduce.cpp
     gemm.cpp
     generate.cpp
+    graph_capture.cpp
     graphviz.cpp
     inline_module.cpp
     insert_pad.cpp

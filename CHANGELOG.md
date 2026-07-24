@@ -7,6 +7,7 @@ Full documentation for MIGraphX is available at
 
 ### Added
 
+* Added opt-in HIP graph capture/replay for inference via the `MIGRAPHX_ENABLE_HIP_GRAPH` environment variable, which records a program's per-eval kernel-launch sequence once and replays it as a single submission to reduce dispatch overhead on dispatch-bound decode workloads.
 * Added `ArrayFeatureExtractor` ONNX operator support (#4742).
 * Added YOLO26 object detection example notebook.
 * Added `auto_pad` attribute support for the ONNX `ConvTranspose` operator, supporting `SAME_UPPER`, `SAME_LOWER`, and `VALID` padding modes for static shapes (#4638).
